@@ -55,4 +55,14 @@ La mise en service web reste à valider sur sa propre adresse HTTPS : comptes pu
 
 ## Réception par le commerçant
 
+### Vérification du site privé le 13 décembre 2026
+
+Adresse du magasin : https://atelier-stock-client.netlify.app/ (distincte de la démonstration). Connexion avec le compte privé confirmée. Sans authentification et avec les deux comptes publics de démonstration, les lectures renvoient 401. Mode serveur privé confirmé.
+
+Essai avec le classeur fictif : 2 produits, 1 fournisseur et 1 lot importés ; sucre initial à 6 kg, sortie FEFO de 1 kg, correction de comptage à 4,5 kg. Actualisation de la base active et affichage français/arabe vérifiés. Ces deux produits restent explicitement fictifs et ne constituent pas le catalogue réel du commerçant. Le compte de consultation n'a pas été reconnecté manuellement sur cette installation ; ses restrictions restent couvertes par les tests automatisés.
+
+Un instantané Neon de la production a été créé à `2026-12-13 17:32:32 UTC`, puis restauré par **Multi-step restore**, dans la branche distincte `br-muddy-truth-bg2enzfp`. Contrôle SQL de cette copie : 2 produits, 1 lot, 3 mouvements, 4,500 kg. Aucune migration de connexion ni restauration sur place de la production n'a été effectuée ; le site conserve sa base initiale `br-muddy-waterfall-bgcd9ypl`.
+
+Limites constatées dans la console Free : historique récupérable de 6 heures, un instantané manuel sans expiration, pas de planning de sauvegarde actif. Cet instantané fixe ne sauvegarde pas les changements futurs et une copie chez le même hébergeur ne remplace pas un export conservé ailleurs. Avant utilisation réelle quotidienne, établir une sauvegarde PostgreSQL régulière sur un support privé distinct, puis vérifier sa restauration. Les sauvegardes SQLite du PC concernent uniquement le stock local et ne protègent pas automatiquement le site.
+
 Avant le premier jour réel : accès privés choisis, fichier réel relu, inventaire initial confirmé sur place, unités/prix/seuils validés, sauvegarde sur un autre support et coordonnées du responsable technique connues. Un essai sur des produits fictifs prouve le parcours logiciel ; il ne valide pas l'exactitude des quantités du magasin.
