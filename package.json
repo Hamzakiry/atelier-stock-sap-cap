@@ -27,6 +27,9 @@
     "db:deploy-web": "node scripts/deploy-web.js",
     "client:setup": "node scripts/client-setup.js",
     "client:start": "node scripts/client-server.js",
+    "client:backup": "node scripts/db-maintenance.js backup --client",
+    "client:restore": "node scripts/db-maintenance.js restore --client",
+    "client:check-restore": "node scripts/check-client-restore.js",
     "db:init-private-web": "node scripts/init-private-web.js"
   },
   "private": true,

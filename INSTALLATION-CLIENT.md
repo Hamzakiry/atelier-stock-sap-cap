@@ -35,6 +35,10 @@ Pour remplacer volontairement les accès, arrêter le serveur puis exécuter `np
 
 La restauration reste une opération du responsable technique, serveur arrêté, sur une copie de secours et un schéma compatible. Ne jamais remplacer le fichier ouvert par une ancienne sauvegarde sans vérification.
 
+Pour vérifier une sauvegarde privée sans toucher au magasin : `npm run client:check-restore`. Cette commande travaille sur une copie temporaire de la dernière sauvegarde, modifie un produit uniquement dans cette copie, restaure toutes les tables et vérifie la sauvegarde de secours. Aucun contenu métier n'est affiché ou transmis. La copie temporaire est ensuite supprimée.
+
+Pour créer une sauvegarde privée immédiatement : `npm run client:backup`. Pour une restauration réelle décidée par le responsable, arrêter toutes les instances du magasin, puis utiliser `npm run client:restore -- "chemin-complet-sauvegarde.sqlite" --confirm`. Cette dernière commande remplace les données privées actuelles par l'état sauvegardé, après création d'une sauvegarde de secours. Les commandes historiques `db:backup` et `db:restore` concernent seulement l'ancienne base `db.sqlite`.
+
 ## Installation privée en ligne
 
 Utiliser un projet Netlify distinct et une base PostgreSQL Neon distincte, vides à leur initialisation, sur des offres gratuites vérifiées au moment de la création. Ne jamais connecter la base privée au site public de démonstration.
