@@ -431,7 +431,7 @@ $('login-form').addEventListener('submit',async event=>{
   event.preventDefault();$('login-submit').disabled=true;
   const name=$('login-user').value.trim();
   // Identifiants de démonstration en mémoire uniquement, effacés au rechargement.
-  authHeader='Basic '+btoa(name+':'+$('login-password').value);
+  authHeader='Basic '+btoa(String.fromCharCode(...new TextEncoder().encode(name+':'+$('login-password').value)));
   try {
     const info=await request('sessionInfo()');
     $('public-demo-banner').hidden=!info.isDemo;document.body.dataset.demo=String(info.isDemo);

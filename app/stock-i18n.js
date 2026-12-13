@@ -1,6 +1,15 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Connexion au magasin": "تسجيل الدخول إلى المحل",
+  "Utilisez les accès privés remis par le responsable.": "استعمل معلومات الدخول الخاصة التي أعطاها لك المسؤول.",
+  "Aide du magasin": "دليل الاستعمال",
+  "Magasin de pâtisserie · Gestion de stock": "متجر مستلزمات الحلويات · إدارة المخزون",
+  "Gestion du stock du magasin": "تسيير مخزون المحل",
+  "Retrouvez vos produits, leurs prix et leurs seuils d’alerte. Pour changer une quantité, ajoutez ou comptez le stock.": "راجع المنتجات والأثمنة والحد الأدنى للتنبيه. لتغيير الكمية استعمل إضافة المخزون أو الجرد.",
+  "Sauvegarde locale automatique active.": "النسخ الاحتياطي المحلي التلقائي مفعل.",
+  "Sauvegarde impossible : contactez le responsable avant de continuer.": "تعذر النسخ الاحتياطي: اتصل بالمسؤول قبل المتابعة.",
+  "Trop de tentatives. Réessayer dans quelques minutes.": "محاولات كثيرة. حاول بعد بضع دقائق.",
   "Import Excel": "استيراد Excel",
   "Ajoutez votre catalogue et vos lots depuis un fichier vérifié, sans ressaisie.": "أضف المنتجات والدفعات من ملف تمت مراجعته دون إعادة الكتابة.",
   "1. Choisir et vérifier le fichier": "1. اختيار الملف والتحقق منه",

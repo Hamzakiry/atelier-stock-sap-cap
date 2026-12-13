@@ -24,7 +24,10 @@
     "db:import-kiry": "node scripts/import-kiry.js",
     "db:migrate-audit": "node scripts/migrate-catalogue-audit.js",
     "build:web": "node scripts/build-web.js",
-    "db:deploy-web": "node scripts/deploy-web.js"
+    "db:deploy-web": "node scripts/deploy-web.js",
+    "client:setup": "node scripts/client-setup.js",
+    "client:start": "node scripts/client-server.js",
+    "db:init-private-web": "node scripts/init-private-web.js"
   },
   "private": true,
   "cds": {

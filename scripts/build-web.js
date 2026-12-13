@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-const assets=['/','/stock.js','/stock-import.js','/import-exemple.xlsx','/navigation.js','/stock-charts.js','/stock-i18n.js','/install.js','/theme.css','/manifest.webmanifest','/icons/stock-192.png','/icons/stock-512.png','/icons/stock-maskable-512.png'];
+const assets=['/','/stock.js','/client-mode.js','/guide-client.html','/stock-import.js','/import-exemple.xlsx','/navigation.js','/stock-charts.js','/stock-i18n.js','/install.js','/theme.css','/manifest.webmanifest','/icons/stock-192.png','/icons/stock-512.png','/icons/stock-maskable-512.png'];
+writeFileSync('app/settings.json',JSON.stringify({isDemo:process.env.STOCK_DEMO_MODE==='true',isLocal:false}));
 const hash=createHash('sha256');
 for(const asset of assets){const path='app/'+(asset==='/'?'index.html':asset.slice(1));if(!existsSync(path))throw Error('Asset absent : '+path);hash.update(readFileSync(path));}
 const version='atelier-stock-'+hash.digest('hex').slice(0,12);

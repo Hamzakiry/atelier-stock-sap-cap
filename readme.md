@@ -1,5 +1,7 @@
 # Atelier Stock — SAP CAP
 
+Pour une utilisation réelle : [mise en service du magasin](INSTALLATION-CLIENT.md). Sous Windows, `Demarrer-magasin.cmd` prépare les accès privés au premier lancement, puis démarre une base client séparée. Le site public reste une démonstration fictive.
+
 Application pédagogique de gestion de stock pour un magasin de produits et de matériel de pâtisserie. Le nom technique du dossier provient du projet initial ; le périmètre actuel est la gestion de stock.
 
 ## Démonstration web
