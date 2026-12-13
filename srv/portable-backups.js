@@ -1,5 +1,6 @@
 import cds from '@sap/cds';
 import {randomBytes,scryptSync,createCipheriv,createDecipheriv,createHash} from 'node:crypto';
+import {deploymentContext} from '../web/deployment-context.js';
 
 export const TABLES=['Products','Suppliers','Lots','StockMovements','Clients','CatalogueChanges','OutboundRequests'];
 export const MAX_BYTES=2*1024*1024;
@@ -86,7 +87,7 @@ export async function saveAutomaticBackup(db,store,password,now=new Date()){
 }
 export function installPortableBackups(service){
  service.on('runAutomaticBackup',async req=>{
-  if(process.env.STOCK_DEMO_MODE==='true'||process.env.CONTEXT!=='production')return req.reject(403,'Copie distante réservée à l’installation privée en ligne.');
+  if(process.env.STOCK_DEMO_MODE!=='false'||deploymentContext()!=='production')return req.reject(403,'Copie distante réservée à l’installation privée en ligne.');
   let store;
   try{
    const password=backupPassword();store=await backupStore();

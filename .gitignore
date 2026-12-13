@@ -38,3 +38,4 @@ tmp/
 .private-client/
 app/settings.json
 *.stockbak
+web/deployment-context.json

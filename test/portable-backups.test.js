@@ -6,11 +6,14 @@ import {tmpdir} from 'node:os';
 import cds from '@sap/cds';
 import {TABLES,encryptSnapshot,decryptSnapshot,collectSnapshot,restoreIntoEmptyDatabase,saveAutomaticBackup,validateSnapshot} from '../srv/portable-backups.js';
 import scheduledBackup,{config as scheduledConfig} from '../netlify/functions/stock-backup.mjs';
+import {deploymentContext} from '../web/deployment-context.js';
 
 test('Planification : 23 h UTC et aucune copie sur la démonstration ou les previews',async()=>{
  const oldMode=process.env.STOCK_DEMO_MODE,oldContext=process.env.CONTEXT;
  try{
   assert.equal(scheduledConfig.schedule,'0 23 * * *');
+  assert.equal(deploymentContext({deploy:{context:'production',published:true}}),'production');
+  assert.equal(deploymentContext({deploy:{context:'production',published:false}}),'unpublished');
   process.env.STOCK_DEMO_MODE='true';process.env.CONTEXT='production';assert.equal((await scheduledBackup()).status,204);
   process.env.STOCK_DEMO_MODE='false';process.env.CONTEXT='deploy-preview';assert.equal((await scheduledBackup()).status,204);
  }finally{
