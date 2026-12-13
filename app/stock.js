@@ -434,7 +434,7 @@ $('login-form').addEventListener('submit',async event=>{
   authHeader='Basic '+btoa(name+':'+$('login-password').value);
   try {
     const info=await request('sessionInfo()');
-    $('public-demo-banner').hidden=!info.isDemo;
+    $('public-demo-banner').hidden=!info.isDemo;document.body.dataset.demo=String(info.isDemo);
     canManage=info.canManage;window.stockLoggedIn=true;window.stockUser=info.id;document.body.dataset.connected='true';
     $('login-password').value='';$('login-panel').hidden=true;$('session-banner').hidden=false;
     $('session-label').textContent=info.id+' — '+(canManage ? 'Gestionnaire' : 'Consultation seule');
@@ -467,3 +467,6 @@ function refreshProductSearches(){
 for(const [inputID,selectID] of [['receipt-product-search','receipt-product'],['fefo-product-search','fefo-product']]){
   $(inputID).addEventListener('input',()=>filterProductOptions(inputID,selectID,true));
 }
+
+// Import shares the same authenticated CAP client; no second credential store.
+window.StockImportAPI={request,refresh:load,canManage:()=>canManage};

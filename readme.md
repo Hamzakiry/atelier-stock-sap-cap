@@ -118,3 +118,27 @@ Parcours navigateur validé sur une base fictive : réception de 10 pièces, pro
 ## Version web et application Android
 
 Le projet comprend une configuration Netlify/PostgreSQL et une PWA installable sur Android. Voir [le guide de publication](DEPLOIEMENT-WEB.md). La base réelle et ses exports restent privés et locaux. La démonstration publique doit être initialisée exclusivement avec les données fictives.
+
+
+## Import Excel local et web
+
+Dans **Autres options → Import Excel**, le gestionnaire sélectionne un classeur `.xlsx` préparé localement. L’onglet `Produits` utilise la ligne 6 pour les en-têtes. Un exemple entièrement fictif est téléchargeable depuis cette page.
+
+Le parcours comporte une vérification sans écriture, un aperçu des créations/avertissements, puis une confirmation. Les deux actions CAP `previewStockImport` et `confirmStockImport` exigent le rôle Manager. Elles utilisent la même logique SQLite et PostgreSQL. Le fichier est traité en mémoire, pas sauvegardé dans un répertoire serveur.
+
+- Nouveau produit : référence stable, nom, unité et prix de vente obligatoires.
+- Stock positif : quantité, lot, date de réception et prix d’achat par unité obligatoires ; péremption facultative.
+- Les unités kg, pièce et sachet sont acceptées ; sachet devient `piece`, sans convertir le poids. Les autres conditionnements doivent être clarifiés par l’utilisateur.
+- Fournisseur : réutilisation du nom/code existant non ambigu, sinon création ; un code technique est généré si absent.
+- Les champs absents ne sont pas inventés : sans quantité, seul le catalogue est créé ; seuil absent = 0 pour un nouveau produit, signalé dans l’aperçu.
+- Les références existantes ne sont jamais écrasées. Des caractéristiques contradictoires bloquent l’import.
+- Un lot déjà présent est ignoré sans réajouter sa quantité, même si son stock a évolué depuis le premier import. Les ajustements passent par l’inventaire.
+- Les créations fournisseurs/produits/lots et leurs mouvements initiaux appartiennent à une même transaction. Une erreur annule l’ensemble.
+- Une empreinte du fichier normalisé et du référentiel refuse une confirmation devenue obsolète.
+- Les codes-barres sont refusés tant que leur conservation dans CAP n’est pas développée. Le conditionnement est conservé dans Excel et signalé comme non stocké séparément dans CAP.
+
+Limites : 200 lignes, 30 colonnes, 64 Ko compressés, 4 Mo décompressés et 128 entrées ZIP. Formules de la feuille importée, liens, macros, contenus binaires et XML avec DTD/entités déclarées sont refusés. Les noms, références et textes sont affichés comme texte, jamais injectés comme HTML. Le fichier d’origine n’est pas conservé comme archive d’import ; le gestionnaire doit le garder dans son dossier privé.
+
+**Confidentialité :** dans la version locale, le fichier est envoyé au serveur local. En ligne, il est transmis à l’hébergement de l’application. La démonstration publique doit recevoir uniquement des fichiers fictifs, confirmés par l’utilisateur ; cette confirmation ne constitue pas une anonymisation automatique. Les données réelles nécessitent une installation privée et des accès renforcés. Faire une sauvegarde avant l’import initial.
+
+Validation : scénarios SQLite isolés (aperçu, refus, rollback, réimport après sortie, empreinte obsolète, rôle), classeur réel du générateur local et import/réimport sur PostgreSQL de test. Parcours navigateur FR/AR sur une base fictive.

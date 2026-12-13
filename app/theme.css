@@ -18,3 +18,8 @@ body{background:var(--surface);color:var(--ink)}main{max-width:1200px;padding:32
 @media(max-width:750px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cards .card{padding:12px 8px;font-size:12px;line-height:1.5}.cards .card strong{font-size:24px}#stock-list table{min-width:0;table-layout:fixed}#stock-list th:nth-child(3),#stock-list td:nth-child(3){display:none}#stock-list th:first-child{width:44%}#stock-list th:nth-child(2){width:25%}#stock-list th:last-child{width:31%}#stock-list td{padding:12px 5px;overflow-wrap:anywhere}#stock-list .badge{font-size:11px;white-space:normal;line-height:1.5;padding:4px 7px}}
 
 dialog{max-width:min(94vw,480px);border:1px solid #bdd0c2;border-radius:16px;padding:26px;color:#20382f}dialog::backdrop{background:#102a2070}dialog li{margin:12px 0;line-height:1.7}dialog p{line-height:1.7}
+
+/* Import confirmations remain compact and readable on mobile. */
+#page-import input[type="checkbox"]{width:auto;margin-inline-end:8px;vertical-align:middle}
+#page-import #import-errors{color:#a02c20}
+#page-import td:last-child{min-width:230px}

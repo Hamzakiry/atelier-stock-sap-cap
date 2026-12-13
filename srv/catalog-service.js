@@ -1,6 +1,7 @@
 import cds from '@sap/cds';
 import { installFefo } from './fefo.js';
 import { recordCatalogueChanges } from './catalogue-audit.js';
+import { installStockImport } from './stock-import.js';
 
 export default class CatalogService extends cds.ApplicationService {
   async init() {
@@ -188,6 +189,7 @@ export default class CatalogService extends cds.ApplicationService {
     });
     this.on('sessionInfo', req => ({id:req.user.id,canManage:req.user.is('Manager'),isDemo:process.env.STOCK_DEMO_MODE==='true'}));
     installFefo(this);
+    installStockImport(this);
     return super.init();
   }
 }

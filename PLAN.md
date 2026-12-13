@@ -91,3 +91,10 @@ Lancer npm test, puis npm run dev. Ouvrir http://localhost:4004/.
 - Options secondaires et graphiques repliables ; sorties en deux étapes.
 - Saisie manuelle conservée dans une option avancée ; aucune règle CAP modifiée.
 - Parcours réception/sortie/comptage testé sur une base isolée, avec accès Viewer et mobile.
+
+## Import Excel
+- Import avec aperçu et confirmation réservé au gestionnaire, commun à SQLite et PostgreSQL.
+- Créations atomiques des produits/fournisseurs/lots/mouvements, sans écrasement du catalogue existant.
+- Réimport de lots ignoré sans réajouter le stock ; aperçu obsolète refusé.
+- Générateur Excel local adapté aux dates de réception, prix d’achat et seuils.
+- Codes-barres non importables et conditionnement non stocké séparément ; import réel réservé à une installation privée.

@@ -83,4 +83,10 @@ service CatalogService {
   action updateSupplier(supplierID : UUID, name : String(150)) returns Suppliers;
   type SessionInfo { id : String; canManage : Boolean; isDemo : Boolean; }
   function sessionInfo() returns SessionInfo;
+  type ImportLine { line : Integer; reference : String(40); name : String(150); unit : String(10); quantity : Decimal(12,3); salePrice : Decimal(10,2); purchasePrice : Decimal(10,2); lotNumber : String(60); supplier : String(150); receivedOn : Date; expiresOn : Date; status : String(1000); }
+  type ImportPreview { token : String(64); valid : Boolean; productsAdded : Integer; suppliersAdded : Integer; lotsAdded : Integer; rows : array of ImportLine; issues : array of String(1000); }
+  @requires: 'Manager'
+  action previewStockImport(file : LargeBinary) returns ImportPreview;
+  @requires: 'Manager'
+  action confirmStockImport(file : LargeBinary, token : String(64)) returns ImportPreview;
 }
