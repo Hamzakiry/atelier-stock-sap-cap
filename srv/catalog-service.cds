@@ -89,4 +89,14 @@ service CatalogService {
   action previewStockImport(file : LargeBinary) returns ImportPreview;
   @requires: 'Manager'
   action confirmStockImport(file : LargeBinary, token : String(64)) returns ImportPreview;
+  type BackupFile { filename : String; content : LargeString; }
+  type BackupStatus { configured : Boolean; lastSuccess : Timestamp; healthy : Boolean; message : String; }
+  @requires: 'Manager'
+  action exportStockBackup() returns BackupFile;
+  @requires: 'Manager'
+  function backupStatus() returns BackupStatus;
+  @requires: 'Manager'
+  action downloadAutomaticBackup() returns BackupFile;
+  @requires: 'Manager'
+  action runAutomaticBackup() returns BackupStatus;
 }

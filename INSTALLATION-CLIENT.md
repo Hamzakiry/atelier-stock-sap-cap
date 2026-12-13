@@ -55,6 +55,26 @@ La mise en service web reste à valider sur sa propre adresse HTTPS : comptes pu
 
 ## Réception par le commerçant
 
+### Sauvegardes sur téléphone et copie quotidienne
+
+**Autres options → Sauvegardes**, réservé au responsable :
+
+- **Sauvegarder mes données** produit un fichier chiffré `.stockbak` depuis un instantané cohérent de la base active. Sur Android, vérifier le fichier dans Téléchargements, puis garder une copie sur un support distinct. Un fichier proposé au téléchargement ne prouve pas que le téléphone l'a effectivement conservé.
+- **Créer une copie distante maintenant** déclenche et vérifie la même copie que la tâche quotidienne. **Télécharger la dernière copie automatique** récupère le dernier fichier distant vérifié.
+- **Vérifier la sauvegarde** affiche la date du dernier succès. Une copie de plus de 36 heures ou une erreur signalée par la tâche ne s'affiche pas comme saine.
+
+Activation serveur privée : ajouter **`STOCK_BACKUP_PASSWORD`**, secret de 16 à 128 caractères, dans les variables Netlify du site **atelier-stock-client**, puis redéployer. Ne pas l'ajouter au site de démonstration. Le responsable choisit et conserve ce code de récupération dans un gestionnaire de mots de passe indépendant du téléphone. Ne pas l'envoyer dans le chat. Perdre ce code peut rendre les fichiers irrécupérables ; le changer ne rechiffre pas les sauvegardes précédentes et exige de conserver les anciens codes aussi longtemps que leurs fichiers existent. L'application ne sauvegarde pas les identifiants de connexion : ils restent dans la configuration privée.
+
+La fonction Netlify **stock-backup** est programmée chaque jour à **23:00 UTC** (l'heure locale au Maroc dépend de la période). Elle ne tourne que dans le contexte de production privé, jamais sur la démonstration ni les previews. Elle fonctionne téléphone et PC fermés. Elle stocke des copies chiffrées dans le magasin Netlify Blobs **stock-private-backups**, distinct du fournisseur de base Neon. Les 31 emplacements sont réutilisés par jour UTC : pas de conservation illimitée. La copie est relue, vérifiée puis déchiffrée en mémoire avant d'annoncer un succès. Aucun catalogue ou secret n'est écrit dans les logs. Les accès au stockage restent côté serveur.
+
+Les fonctions planifiées sont disponibles sur les offres Netlify, avec une limite de 30 secondes par exécution. Ce projet n'active aucun abonnement payant. Les copies consomment les quotas de calcul et de stockage du compte ; une suspension ou une panne peut interrompre la planification. L'indicateur doit être consulté régulièrement et une copie téléchargée conservée hors du compte d'hébergement. Netlify Blobs est séparé de Neon, mais dépend encore du compte hébergeant l'application.
+
+Chiffrement applicatif : AES-256-GCM authentifié, sel et nonce aléatoires, clé dérivée par scrypt. Le fichier est un export versionné des sept tables métier, pas un Excel ni un dump complet de l'infrastructure PostgreSQL. Capacité actuelle : 2 Mio de données JSON et 20 000 lignes par table ; au-delà, l'export échoue explicitement et le responsable doit organiser un export PostgreSQL adapté.
+
+Restauration technique sans écraser le magasin : `npm run backup:restore-file -- "fichier.stockbak" ".private-client/restauration-verification.sqlite"`. La commande demande le code en saisie masquée et refuse tout fichier cible déjà existant. Elle crée une nouvelle base SQLite vide avec le schéma courant, restaure les sept tables dans une transaction, valide les associations et refuse les colonnes inconnues. Elle ne modifie ni la connexion Neon ni la base active. Une reprise en production exige ensuite une décision du responsable technique et une vérification des quantités. L'outil SQLite de restauration nécessite les dépendances locales de développement installées.
+
+Documentation officielle : [fonctions planifiées](https://docs.netlify.com/build/functions/scheduled-functions/) et [Netlify Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/).
+
 ### Vérification du site privé le 13 décembre 2026
 
 Adresse du magasin : https://atelier-stock-client.netlify.app/ (distincte de la démonstration). Connexion avec le compte privé confirmée. Sans authentification et avec les deux comptes publics de démonstration, les lectures renvoient 401. Mode serveur privé confirmé.

@@ -37,3 +37,4 @@ output/
 tmp/
 .private-client/
 app/settings.json
+*.stockbak
